@@ -20,26 +20,6 @@ const SCIENCE_MESSAGES = [
     sender: "impact",
     text: "The psychological consequences of indirect aggression can be as severe as those of physical aggression, often leading to long-term trauma.",
     meta: "Archer & Coyne, 2005"
-  },
-  {
-    sender: "concept",
-    text: "Relational aggression involves behaviors that harm others through the manipulation of relationships, such as spreading rumors or excluding peers.",
-    meta: "Crick & Grotpeter, 1995"
-  },
-  {
-    sender: "work",
-    text: "Workplace 'queen bee' syndrome describes a phenomenon where senior women in male-dominated environments distance themselves from junior women.",
-    meta: "Derks et al., 2011"
-  },
-  {
-    sender: "social",
-    text: "Female friendship groups are often characterized by high intimacy, which paradoxically provides more opportunities and higher stakes for indirect aggression.",
-    meta: "Xie et al., 2002"
-  },
-  {
-    sender: "digital",
-    text: "Digital platforms have amplified 'cancel culture' as a modern mechanism for social sabotage and collective exclusion.",
-    meta: "Social Media Psychology, 2022"
   }
 ];
 
@@ -63,10 +43,7 @@ function App() {
       const progress = Math.min(1, scrollPos / 600);
       setScrollProgress(progress);
 
-      // Triggering messages much later to ensure they are in the "middle" of the view
-      // when the conversation section is active.
-      const triggerStart = window.innerHeight * 0.9;
-      const messageIndex = Math.floor((scrollPos - triggerStart) / 300);
+      const messageIndex = Math.floor((scrollPos - 600) / 250);
       if (messageIndex >= -1) {
         setActiveMessage(messageIndex);
       }
